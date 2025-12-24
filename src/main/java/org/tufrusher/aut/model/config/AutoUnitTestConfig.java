@@ -1,0 +1,17 @@
+package org.tufrusher.aut.model.config;
+
+import lombok.Data;
+
+/**
+ * 基本设置
+ *
+ * @author 璃樘鼎臻
+ * @since 2025/12/24 15:17
+ **/
+@Data
+public class AutoUnitTestConfig {
+    /**
+     * 测试配置文件夹路径
+     */
+    private String testFolder="";
+}

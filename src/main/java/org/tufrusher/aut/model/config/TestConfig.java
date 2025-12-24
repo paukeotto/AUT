@@ -1,0 +1,19 @@
+package org.tufrusher.aut.model.config;
+
+import lombok.Data;
+
+/**
+ * @author 璃樘鼎臻
+ * @since 2025/12/24 15:57
+ **/
+@Data
+public class TestConfig {
+    /**
+     * 启用失败的测试用例反馈确认
+     */
+    private Boolean enableFailFeedback=true;
+    /**
+     * 启用无效等价域测试用例生成
+     */
+    private Boolean enableInvalidEquivalence=true;
+}
