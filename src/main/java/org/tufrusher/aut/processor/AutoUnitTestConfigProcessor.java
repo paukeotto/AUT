@@ -9,6 +9,7 @@ import org.yaml.snakeyaml.constructor.Constructor;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.Objects;
 
 /**
  * 负责导入全局配置
@@ -25,6 +26,7 @@ public class AutoUnitTestConfigProcessor {
                 .getClass()
                         .getClassLoader()
                                 .getResourceAsStream(path);
-        autoUnitTestStorage.setBaseConfig(yaml.load(inputStream));
+        BaseConfig baseConfig=yaml.load(inputStream);
+        autoUnitTestStorage.setBaseConfig(Objects.requireNonNullElseGet(baseConfig, BaseConfig::new));
     }
 }
