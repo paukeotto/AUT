@@ -1,4 +1,4 @@
-package org.tufrusher.aut.model.config;
+package org.tufrusher.aut.model.config.base;
 
 import lombok.Data;
 

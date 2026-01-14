@@ -2,7 +2,7 @@ package org.tufrusher.aut.storage;
 
 import lombok.Getter;
 import lombok.Setter;
-import org.tufrusher.aut.model.config.BaseConfig;
+import org.tufrusher.aut.model.config.base.BaseConfig;
 
 /**
  * 全局配置保存

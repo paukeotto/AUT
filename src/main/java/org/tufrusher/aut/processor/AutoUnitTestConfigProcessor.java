@@ -1,7 +1,7 @@
 package org.tufrusher.aut.processor;
 
 import org.tufrusher.aut.storage.AutoUnitTestStorage;
-import org.tufrusher.aut.model.config.BaseConfig;
+import org.tufrusher.aut.model.config.base.BaseConfig;
 import org.tufrusher.aut.singleton.AutoUnitTestStorageSingleton;
 import org.tufrusher.aut.tool.FileFromResourceGetter;
 import org.yaml.snakeyaml.LoaderOptions;

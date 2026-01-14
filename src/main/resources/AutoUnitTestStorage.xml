@@ -1,0 +1,37 @@
+<class name="类全限定名">
+    <field name ="字段名" type="字段类全限定名">
+        <fill mode="json或stub"/>
+        <content>
+            <method name="方法名">
+                <reflect>
+                    <params>
+                        <param name="参数名" value="json值" type="类型"/>
+                        <param name="参数名" value="json值" type="类型"/>
+                    </params>
+                    <result value="json值" type="类型"/>
+                </reflect>
+                <reflect>
+                    <params>
+                        <param name="参数名" value="json值" type="类型"/>
+                        <param name="参数名" value="json值" type="类型"/>
+                    </params>
+                    <result value="json值" type="类型"/>
+                </reflect>
+            </method>
+        </content>
+    </field>
+
+    <method name="方法名">
+        <description>
+            方法描述
+        </description>
+        <params>
+            <param name="参数名" type="类型">
+                参数描述
+            </param>
+        </params>
+        <result type="类型">
+            返回值描述
+        </result>
+    </method>
+</class>
