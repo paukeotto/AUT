@@ -18,7 +18,7 @@ import java.util.Objects;
  * @author 璃樘鼎臻
  * @since 2025/12/23 02:23
  **/
-public class AutoUnitTestConfigProcessor {
+public class AutoUnitTestGlobalConfigProcessor {
     private final AutoUnitTestStorage autoUnitTestStorage = AutoUnitTestStorageSingleton.getInstance();
 
     public void importGlobalConfig(String path) throws IOException {

@@ -1,24 +1,21 @@
 <class name="类全限定名">
-    <field name ="字段名" type="字段类全限定名">
-        <fill mode="json或stub"/>
-        <content>
-            <method name="方法名">
-                <reflect>
-                    <params>
-                        <param name="参数名" value="json值" type="类型"/>
-                        <param name="参数名" value="json值" type="类型"/>
-                    </params>
-                    <result value="json值" type="类型"/>
-                </reflect>
-                <reflect>
-                    <params>
-                        <param name="参数名" value="json值" type="类型"/>
-                        <param name="参数名" value="json值" type="类型"/>
-                    </params>
-                    <result value="json值" type="类型"/>
-                </reflect>
-            </method>
-        </content>
+    <field name ="字段名" type="字段类全限定名" mode="stub">
+        <method name="方法名">
+            <reflect>
+                <params>
+                    <param name="参数名" value="json值" type="类型"/>
+                    <param name="参数名" value="json值" type="类型"/>
+                </params>
+                <result value="json值" type="类型"/>
+            </reflect>
+            <reflect>
+                <params>
+                    <param name="参数名" value="json值" type="类型"/>
+                    <param name="参数名" value="json值" type="类型"/>
+                </params>
+                <result value="json值" type="类型"/>
+            </reflect>
+        </method>
     </field>
 
     <method name="方法名">
@@ -33,5 +30,9 @@
         <result type="类型">
             返回值描述
         </result>
+        <example>
+            <param value="[2,3,{}]"/>
+            <result value="{21}"/>
+        </example>
     </method>
 </class>
