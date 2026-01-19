@@ -1,13 +1,15 @@
 package org.tufrusher.aut.processor;
 
+import com.alibaba.fastjson.JSON;
 import lombok.extern.slf4j.Slf4j;
 import org.dom4j.DocumentException;
-import org.tufrusher.aut.singleton.AutoUnitTestClassConfigProcessorSingleton;
+import org.tufrusher.aut.exception.AutException;
+import org.tufrusher.aut.singleton.*;
 import org.tufrusher.aut.storage.AutoUnitTestStorage;
-import org.tufrusher.aut.singleton.AutoUnitTestGlobalConfigProcessorSingleton;
-import org.tufrusher.aut.singleton.AutoUnitTestStorageSingleton;
+import org.tufrusher.aut.storage.XmlClassStorage;
 
 import java.io.IOException;
+import java.lang.reflect.InvocationTargetException;
 
 /**
  * 处理自动测试全流程
@@ -18,7 +20,9 @@ import java.io.IOException;
 @Slf4j
 public class AutoUnitTestProcessor {
 
+    private final TestingClassProduceProcessor testingClassProduceProcessor= TestingClassProduceProcessorSingleton.getInstance();
     private final AutoUnitTestStorage autoUnitTestStorage = AutoUnitTestStorageSingleton.getInstance();
+    private final XmlClassStorage xmlClassStorage=  XmlClassStorageSingleton.getInstance();
     private final AutoUnitTestClassConfigProcessor autoUnitTestClassConfigProcessor = AutoUnitTestClassConfigProcessorSingleton.getInstance();
     private final AutoUnitTestGlobalConfigProcessor autoUnitTestGlobalConfigProcessor = AutoUnitTestGlobalConfigProcessorSingleton.getInstance();
 
@@ -30,14 +34,19 @@ public class AutoUnitTestProcessor {
             autoUnitTestClassConfigProcessor.init();
             //分别进行各类测试
             while (autoUnitTestClassConfigProcessor.nextClassConfig()){
-
+                log.info(JSON.toJSONString(xmlClassStorage.getXmlClassConfig()));
+                testingClassProduceProcessor.updateTestingClass();
             }
 
         }catch (IOException e){
             log.error(e.getMessage());
-        } catch (DocumentException e) {
-            log.error("Xml文件读写异常");
-            log.error(e.getMessage());
+        }catch (DocumentException e) {
+            log.error("Xml文件读写异常:{}", e.getMessage());
+        }catch (ClassNotFoundException | NoSuchMethodException | InvocationTargetException |
+                InstantiationException | IllegalAccessException | NoSuchFieldException e){
+            log.error("产生被测对象时异常:{}",e.getMessage());
+        }catch (AutException e){
+            log.error("自定义异常:{}",e.getMessage());
         }
     }
 

@@ -1,0 +1,3 @@
+aut:
+  testFolder: "test"
+  enabledFile: "AutoUnitTestStorage.xml"
