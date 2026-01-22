@@ -2,7 +2,6 @@ package org.tufrusher.aut.model.config.base;
 
 import lombok.Data;
 
-import java.sql.Struct;
 
 /**
  * 基本设置
@@ -16,7 +15,10 @@ public class AutoUnitTestConfig {
      * 测试配置文件夹路径
      */
     private String testFolder="";
-
+    /**
+     * 输出文件存储路径
+     */
+    private String outputPath="";
     /**
      * 启用类xml配置文件，以;分隔
      */
