@@ -1,33 +1,36 @@
-<class name="类全限定名">
-    <field name ="字段名" type="字段类全限定名" mode="stub">
-        <method name="方法名">
-            <reflect>
-                <params>
-                    <param name="参数名" value="json值" type="类型"/>
-                    <param name="参数名" value="json值" type="类型"/>
-                </params>
-                <result value="json值" type="类型"/>
-            </reflect>
-            <reflect>
-                <params>
-                    <param name="参数名" value="json值" type="类型"/>
-                    <param name="参数名" value="json值" type="类型"/>
-                </params>
-                <result value="json值" type="类型"/>
-            </reflect>
-        </method>
-    </field>
+<class name="org.tufrusher.aut.test.Test">
+<!--    <field name ="字段名" type="字段类全限定名" mode="stub">-->
+<!--        <method name="方法名">-->
+<!--            <reflect>-->
+<!--                <params>-->
+<!--                    <param name="参数名" value="json值" type="类型"/>-->
+<!--                    <param name="参数名" value="json值" type="类型"/>-->
+<!--                </params>-->
+<!--                <result value="json值" type="类型"/>-->
+<!--            </reflect>-->
+<!--            <reflect>-->
+<!--                <params>-->
+<!--                    <param name="参数名" value="json值" type="类型"/>-->
+<!--                    <param name="参数名" value="json值" type="类型"/>-->
+<!--                </params>-->
+<!--                <result value="json值" type="类型"/>-->
+<!--            </reflect>-->
+<!--        </method>-->
+<!--    </field>-->
 
-    <method name="方法名">
+    <method name="add">
         <description>
             方法描述
         </description>
         <params>
-            <param name="参数名" type="类型">
+            <param name="a" type="int">
                 参数描述
             </param>
+            <param name="b" type="int">
+
+            </param>
         </params>
-        <result type="类型">
+        <result type="int">
             返回值描述
         </result>
         <example>

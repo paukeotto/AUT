@@ -5,7 +5,6 @@ import lombok.extern.slf4j.Slf4j;
 import org.dom4j.DocumentException;
 import org.tufrusher.aut.exception.AutException;
 import org.tufrusher.aut.singleton.*;
-import org.tufrusher.aut.storage.AutoUnitTestStorage;
 import org.tufrusher.aut.storage.XmlClassStorage;
 
 import java.io.IOException;
@@ -21,12 +20,11 @@ import java.lang.reflect.InvocationTargetException;
 public class AutoUnitTestProcessor {
 
     private final TestingClassProduceProcessor testingClassProduceProcessor= TestingClassProduceProcessorSingleton.getInstance();
-    private final AutoUnitTestStorage autoUnitTestStorage = AutoUnitTestStorageSingleton.getInstance();
     private final XmlClassStorage xmlClassStorage=  XmlClassStorageSingleton.getInstance();
     private final AutoUnitTestClassConfigProcessor autoUnitTestClassConfigProcessor = AutoUnitTestClassConfigProcessorSingleton.getInstance();
     private final AutoUnitTestGlobalConfigProcessor autoUnitTestGlobalConfigProcessor = AutoUnitTestGlobalConfigProcessorSingleton.getInstance();
     private final TestingMethodUpdateProcessor testingMethodUpdateProcessor = TestingMethodUpdateProcessorSingleton.getInstance();
-
+    private final AutoUnitTestMethodInspectProcessor autoUnitTestMethodInspectProcessor = AutoUnitTestMethodInspectProcessorSingleton.getInstance();
     private final TestLogSaveProcessor testLogSaveProcessor=TestLogSaveProcessorSingleton.getInstance();
     public void start(String path){
         try {
@@ -34,14 +32,16 @@ public class AutoUnitTestProcessor {
             autoUnitTestGlobalConfigProcessor.importGlobalConfig(path);
             //初始化类测试配置读取器
             autoUnitTestClassConfigProcessor.init();
+            autoUnitTestMethodInspectProcessor.init();
             //分别进行各类测试
             while (autoUnitTestClassConfigProcessor.nextClassConfig()){
-                log.info(JSON.toJSONString(xmlClassStorage.getXmlClassConfig()));
+                //log.info(JSON.toJSONString(xmlClassStorage.getXmlClassConfig()));
                 testingClassProduceProcessor.updateTestingClass();
                 testingMethodUpdateProcessor.init();
                 //分别进行各方法测试
                 while (testingMethodUpdateProcessor.nextMethod()){
-
+                    autoUnitTestMethodInspectProcessor.process();
+                    autoUnitTestMethodInspectProcessor.flush();
                 }
                 testLogSaveProcessor.saveTestLog();
             }

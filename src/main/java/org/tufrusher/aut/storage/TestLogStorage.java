@@ -4,6 +4,7 @@ import lombok.Getter;
 import lombok.Setter;
 import org.tufrusher.aut.model.bo.TestLog;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -15,5 +16,5 @@ import java.util.List;
 @Getter
 @Setter
 public class TestLogStorage {
-    private List<TestLog>testLogs;
+    private List<TestLog>testLogs=new ArrayList<>();
 }

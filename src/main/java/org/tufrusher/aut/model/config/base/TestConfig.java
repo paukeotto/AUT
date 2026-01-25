@@ -15,7 +15,7 @@ public class TestConfig {
     /**
      * 启用无效等价域测试用例生成
      */
-    private Boolean enableInvalidEquivalence=true;
+    private Boolean enableInvalidDomain=true;
     /**
      * 无效等价域测试抛出异常
      */

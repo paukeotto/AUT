@@ -26,7 +26,7 @@ public class TestLogSaveProcessor {
     public void saveTestLog() throws IOException {
         String path=autoUnitTestStorage.getBaseConfig().getAut().getOutputPath();
         String className=xmlClassStorage.getXmlClassConfig().getName();
-        OutputStream outputStream=new FileOutputStream(path+className+".log");
+        OutputStream outputStream=new FileOutputStream(path+className.replace('.','-')+".log");
         PrintStream printStream=new PrintStream(outputStream);
         List<TestLog> testLogs=testLogStorage.getTestLogs();
         for(TestLog testLog:testLogs){

@@ -1,3 +1,7 @@
 aut:
   testFolder: "test"
   enabledFile: "AutoUnitTestStorage.xml"
+test:
+  enableInvalidDomain: false
+  enableInvalidException: false
+  enableFailFeedback: false
