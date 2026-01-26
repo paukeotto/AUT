@@ -16,4 +16,5 @@ public class LargeLanguageModelConfig {
     private Double temperature=1.0;
     private Integer maxTokens=10000;
     private Integer timeOut=60;
+    private Integer maxMessages=10;
 }
