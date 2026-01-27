@@ -7,10 +7,8 @@ import org.tufrusher.aut.singleton.*;
 import org.tufrusher.aut.storage.*;
 
 import java.lang.reflect.Method;
-import java.security.DrbgParameters;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collectors;
 
 /**
  * 检验当前方法是否正确
@@ -74,10 +72,11 @@ public class AutoUnitTestMethodInspectProcessor {
         }
         Method method = testingClassStorage.getObject().getClass().getDeclaredMethod(methodName, classList.toArray(new Class[0]));
         method.setAccessible(true);
+        Class<?>resultType=method.getReturnType();
         for(int i=0;i<code.length();i++){
             switch (code.charAt(i)) {
                 case '0'->{
-                    testCaseProduceProcessors.get(iterator0).process(testCases, successTestLogs, failTestLogs);
+                    testCaseProduceProcessors.get(iterator0).process(classList,resultType,testCases, successTestLogs, failTestLogs);
                     iterator0++;
                 }
                 case '1'->{

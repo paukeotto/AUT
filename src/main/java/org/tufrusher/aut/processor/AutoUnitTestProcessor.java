@@ -1,11 +1,10 @@
 package org.tufrusher.aut.processor;
 
-import com.alibaba.fastjson.JSON;
 import lombok.extern.slf4j.Slf4j;
 import org.dom4j.DocumentException;
 import org.tufrusher.aut.exception.AutException;
 import org.tufrusher.aut.singleton.*;
-import org.tufrusher.aut.storage.XmlClassStorage;
+import org.tufrusher.aut.storage.SystemStorage;
 
 import java.io.IOException;
 import java.lang.reflect.InvocationTargetException;
@@ -20,12 +19,12 @@ import java.lang.reflect.InvocationTargetException;
 public class AutoUnitTestProcessor {
 
     private final TestingClassProduceProcessor testingClassProduceProcessor= TestingClassProduceProcessorSingleton.getInstance();
-    private final XmlClassStorage xmlClassStorage=  XmlClassStorageSingleton.getInstance();
     private final AutoUnitTestClassConfigProcessor autoUnitTestClassConfigProcessor = AutoUnitTestClassConfigProcessorSingleton.getInstance();
     private final AutoUnitTestGlobalConfigProcessor autoUnitTestGlobalConfigProcessor = AutoUnitTestGlobalConfigProcessorSingleton.getInstance();
     private final TestingMethodUpdateProcessor testingMethodUpdateProcessor = TestingMethodUpdateProcessorSingleton.getInstance();
     private final AutoUnitTestMethodInspectProcessor autoUnitTestMethodInspectProcessor = AutoUnitTestMethodInspectProcessorSingleton.getInstance();
     private final TestLogSaveProcessor testLogSaveProcessor=TestLogSaveProcessorSingleton.getInstance();
+    private final AssistantInitProcessor assistantInitProcessor= AssistantInitProcessorSingleton.getInstance();
     public void start(String path){
         try {
             //导入yml全局配置
@@ -33,6 +32,8 @@ public class AutoUnitTestProcessor {
             //初始化类测试配置读取器
             autoUnitTestClassConfigProcessor.init();
             autoUnitTestMethodInspectProcessor.init();
+            //初始化助理
+            assistantInitProcessor.init();
             //分别进行各类测试
             while (autoUnitTestClassConfigProcessor.nextClassConfig()){
                 //log.info(JSON.toJSONString(xmlClassStorage.getXmlClassConfig()));
@@ -42,6 +43,7 @@ public class AutoUnitTestProcessor {
                 while (testingMethodUpdateProcessor.nextMethod()){
                     autoUnitTestMethodInspectProcessor.process();
                     autoUnitTestMethodInspectProcessor.flush();
+                    SystemStorage.dialogId++;
                 }
                 testLogSaveProcessor.saveTestLog();
             }

@@ -24,7 +24,7 @@ public class ValidDomainAssertProcessor implements MethodInspectAssertProcessor{
     @Override
     public void process(Method method, List<TestCase> testCases, List<TestLog> successTestLogs, List<TestLog> failTestLogs) {
         for (TestCase testCase : testCases) {
-            Exception exception=testCase.getException();
+            Object exception=testCase.getException();
             TestLog testLog=new TestLog();
             testLog.setClassName(testingClassStorage.getObject().getClass().getName());
             testLog.setMethodName(method.getName());

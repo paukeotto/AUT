@@ -5,3 +5,11 @@ test:
   enableInvalidDomain: false
   enableInvalidException: false
   enableFailFeedback: false
+llm:
+  baseUrl: "http://localhost:11434/v1"
+  modelName: "deepseek-r1:7b"
+  apiKey: ""
+  temperature: 1.0
+  maxTokens: 100000
+  timeOut: 60
+  maxMessages: 10

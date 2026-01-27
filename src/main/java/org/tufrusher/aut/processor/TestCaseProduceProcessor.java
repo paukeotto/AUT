@@ -14,9 +14,11 @@ import java.util.List;
 public interface TestCaseProduceProcessor {
     /**
      * 生产测试用例
+     * @param classList 参数表类型
+     * @param resultType 返回值类型
      * @param testCases 待测用例集
      * @param successTestLogs 成功
      * @param failTestLogs 失败
      */
-    void process(List<TestCase> testCases, List<TestLog> successTestLogs, List<TestLog> failTestLogs);
+    void process(List<Class<?>>classList,Class<?>resultType,List<TestCase> testCases, List<TestLog> successTestLogs, List<TestLog> failTestLogs);
 }

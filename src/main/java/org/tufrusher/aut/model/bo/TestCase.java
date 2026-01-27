@@ -15,6 +15,6 @@ import java.util.List;
 public class TestCase {
     private List<Object>params = new ArrayList<>();
     private Object result = null;
-    private Exception exception = null;
+    private Object exception = null;
     private String analyzeMode = null;
 }

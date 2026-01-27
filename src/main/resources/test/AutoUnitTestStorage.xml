@@ -20,22 +20,22 @@
 
     <method name="add">
         <description>
-            方法描述
+            将a,b两个数相加求和
         </description>
         <params>
             <param name="a" type="int">
-                参数描述
+                加数，int类型
             </param>
             <param name="b" type="int">
-
+                加数，int类型
             </param>
         </params>
         <result type="int">
-            返回值描述
+            和，int类型
         </result>
         <example>
-            <param value="[2,3,{}]"/>
-            <result value="{21}"/>
+            <param value="[2,3]"/>
+            <result value="{5}"/>
         </example>
     </method>
 </class>

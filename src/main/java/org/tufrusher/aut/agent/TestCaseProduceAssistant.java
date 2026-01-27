@@ -13,6 +13,7 @@ import dev.langchain4j.service.SystemMessage;
 import dev.langchain4j.service.UserMessage;
 import dev.langchain4j.store.embedding.EmbeddingStoreIngestor;
 import dev.langchain4j.store.embedding.inmemory.InMemoryEmbeddingStore;
+import lombok.extern.slf4j.Slf4j;
 import org.tufrusher.aut.model.config.base.LargeLanguageModelConfig;
 import org.tufrusher.aut.singleton.AutoUnitTestStorageSingleton;
 import org.tufrusher.aut.storage.AutoUnitTestStorage;
@@ -26,6 +27,7 @@ import java.util.List;
  * @author 璃樘鼎臻
  * @since 2026/1/27 02:25
  **/
+@Slf4j
 public class TestCaseProduceAssistant extends AbstractOpenAiAssistant{
     private final AutoUnitTestStorage autoUnitTestStorage= AutoUnitTestStorageSingleton.getInstance();
     private DialogAssistant dialogAssistant;
@@ -37,9 +39,11 @@ public class TestCaseProduceAssistant extends AbstractOpenAiAssistant{
          * @return 字符串结果
          */
         @SystemMessage("""
-            你必须以一个json返回你的回答
-            当你思考结束后，你的回答要么是一个对象{...}要么是一个数组[...]
-            禁止括号外的前缀和后缀字符和其它任何提示类文本
+            你是一个测试工程师。
+            你负责进行针对测试需求的黑盒分析，并且产生测试用例，并以我提供的格式返回你的回答。
+            黑盒分析包括等价类划分
+            当你思考结束后，你的回答要么是一个对象{...}要么是一个数组[...]。
+            禁止括号外的前缀和后缀字符和其它任何提示类文本。
             """)
         String chat(@MemoryId Integer id , @UserMessage String userMessage);
     }
@@ -67,11 +71,23 @@ public class TestCaseProduceAssistant extends AbstractOpenAiAssistant{
 
     private static String proceed(String input){
         int b=input.indexOf("</think>");
-        return b==-1?input:input.substring(b+8);
+        String result=b==-1?input:input.substring(b+8);
+        int l=0,r=result.length()-1;
+        //noinspection AlibabaUndefineMagicConstant
+        while (result.charAt(l)!='['&&result.charAt(l)!='{'){
+            l++;
+        }
+        while (result.charAt(r)!=']'&&result.charAt(r)!='}'){
+            r--;
+        }
+        return result.substring(l,r+1);
     }
 
     @Override
     public String chat(Integer id, String userMessage) {
-        return dialogAssistant.chat(id, userMessage);
+        log.info(userMessage);
+        String result=dialogAssistant.chat(id, userMessage);
+        log.info(result);
+        return proceed(result);
     }
 }

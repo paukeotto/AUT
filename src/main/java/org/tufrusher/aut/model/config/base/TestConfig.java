@@ -20,4 +20,12 @@ public class TestConfig {
      * 无效等价域测试抛出异常
      */
     private Boolean enableInvalidException=true;
+    /**
+     * 等价域划分的t值组合
+     */
+    private Integer tValue=2;
+    /**
+     * 产生测试用例数
+     */
+    private Integer maxCases=10;
 }
