@@ -12,8 +12,8 @@ import org.tufrusher.aut.singleton.AutoUnitTestStorageSingleton;
 import org.tufrusher.aut.singleton.TestCaseProduceAssistantSingleton;
 import org.tufrusher.aut.singleton.TestingMethodParamStorageSingleton;
 import org.tufrusher.aut.storage.AutoUnitTestStorage;
-import org.tufrusher.aut.storage.SystemStorage;
 import org.tufrusher.aut.storage.TestingMethodParamStorage;
+import org.tufrusher.aut.tool.IntegerUuidProducer;
 import org.tufrusher.aut.tool.TestCaseProducePromptProducer;
 
 import java.util.ArrayList;
@@ -33,18 +33,19 @@ public class ValidTestCaseProduceProcessor implements TestCaseProduceProcessor{
     public void process(List<Class<?>>classList,Class<?>resultType,List<TestCase> testCases, List<TestLog> successTestLogs, List<TestLog> failTestLogs) {
         MethodConfig methodConfig=testingMethodParamStorage.getMethodConfig();
         TestConfig testConfig=autoUnitTestStorage.getBaseConfig().getTest();
-        String prompt= TestCaseProducePromptProducer.process(methodConfig.getMethodDescription()
-                ,methodConfig
+        String prompt= TestCaseProducePromptProducer.process(
+                methodConfig.getMethodDescription(),
+                methodConfig
                         .getParamDescriptionConfigs()
                         .stream()
                         .map(ParamDescriptionConfig::getDescription)
-                        .toList()
-                ,methodConfig.getResultDescription()
-                ,methodConfig.getExampleConfigs()
-                ,testConfig.getMaxCases()
-                ,testConfig.getTValue()
+                        .toList(),
+                methodConfig.getResultDescription(),
+                methodConfig.getExampleConfigs(),
+                testConfig.getMaxCases(),
+                testConfig.getTValue()
         );
-        String result=testCaseProduceAssistant.chat(SystemStorage.dialogId,prompt);
+        String result=testCaseProduceAssistant.chat(IntegerUuidProducer.uuid(),prompt);
         List<AssistantFeedBack> assistantFeedBacks= JSON.parseArray(result, AssistantFeedBack.class);
         for (AssistantFeedBack assistantFeedBack : assistantFeedBacks) {
             TestCase testCase = new TestCase();

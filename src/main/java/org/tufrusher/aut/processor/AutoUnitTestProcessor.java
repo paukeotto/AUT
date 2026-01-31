@@ -4,7 +4,6 @@ import lombok.extern.slf4j.Slf4j;
 import org.dom4j.DocumentException;
 import org.tufrusher.aut.exception.AutException;
 import org.tufrusher.aut.singleton.*;
-import org.tufrusher.aut.storage.SystemStorage;
 
 import java.io.IOException;
 import java.lang.reflect.InvocationTargetException;
@@ -43,7 +42,6 @@ public class AutoUnitTestProcessor {
                 while (testingMethodUpdateProcessor.nextMethod()){
                     autoUnitTestMethodInspectProcessor.process();
                     autoUnitTestMethodInspectProcessor.flush();
-                    SystemStorage.dialogId++;
                 }
                 testLogSaveProcessor.saveTestLog();
             }

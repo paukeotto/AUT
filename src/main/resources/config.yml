@@ -6,10 +6,10 @@ test:
   enableInvalidException: false
   enableFailFeedback: false
 llm:
-  baseUrl: "http://localhost:11434/v1"
-  modelName: "deepseek-r1:7b"
-  apiKey: ""
+  baseUrl: "https://api.deepseek.com"
+  modelName: "deepseek-reasoner"
+  apiKey: "sk-ba82f80f32a6484cb2f359932d7136ed"
   temperature: 1.0
-  maxTokens: 100000
+  maxTokens: 10000
   timeOut: 60
   maxMessages: 10

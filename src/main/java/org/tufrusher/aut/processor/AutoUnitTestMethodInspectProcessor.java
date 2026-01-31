@@ -38,9 +38,11 @@ public class AutoUnitTestMethodInspectProcessor {
         Boolean feedback=autoUnitTestStorage.getBaseConfig().getTest().getEnableFailFeedback();
         Boolean invalidDomain=autoUnitTestStorage.getBaseConfig().getTest().getEnableInvalidDomain();
         Boolean invalidException=autoUnitTestStorage.getBaseConfig().getTest().getEnableInvalidException();
-        testCaseProduceProcessors.add(new ValidTestCaseProduceProcessor());
-        methodInspectAssertProcessors.add(new ValidDomainAssertProcessor());
-        code="01";
+        if(!feedback&&!invalidDomain){
+            testCaseProduceProcessors.add(new ValidTestCaseProduceProcessor());
+            methodInspectAssertProcessors.add(new ValidDomainAssertProcessor());
+            code="01";
+        }
     }
 
     /**
