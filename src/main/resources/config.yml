@@ -2,9 +2,9 @@ aut:
   testFolder: "test"
   enabledFile: "AutoUnitTestStorage.xml"
 test:
-  enableInvalidDomain: false
-  enableInvalidException: false
-  enableFailFeedback: false
+  enableInvalidDomain: true
+  enableInvalidException: true
+  enableFailFeedback: true
 llm:
   baseUrl: "https://api.deepseek.com"
   modelName: "deepseek-reasoner"

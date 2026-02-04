@@ -20,14 +20,14 @@
 
     <method name="add">
         <description>
-            将a,b两个数相加求和
+            将a,b两个正数相加求和
         </description>
         <params>
             <param name="a" type="int">
-                加数，int类型
+                加数，int类型，必须是正数
             </param>
             <param name="b" type="int">
-                加数，int类型
+                加数，int类型，必须是正数
             </param>
         </params>
         <result type="int">

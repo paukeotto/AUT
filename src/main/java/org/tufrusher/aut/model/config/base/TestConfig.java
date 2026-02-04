@@ -28,4 +28,8 @@ public class TestConfig {
      * 产生测试用例数
      */
     private Integer maxCases=10;
+    /**
+     * 使用低性能的llm
+     */
+    private Boolean lowPower=false;
 }
