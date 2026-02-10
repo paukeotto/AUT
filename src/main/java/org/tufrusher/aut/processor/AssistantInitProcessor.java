@@ -1,6 +1,8 @@
 package org.tufrusher.aut.processor;
 
+import org.tufrusher.aut.agent.LowPowerAssistant;
 import org.tufrusher.aut.agent.TestCaseProduceAssistant;
+import org.tufrusher.aut.singleton.LowPowerAssistantSingleton;
 import org.tufrusher.aut.singleton.TestCaseProduceAssistantSingleton;
 
 /**
@@ -11,7 +13,9 @@ import org.tufrusher.aut.singleton.TestCaseProduceAssistantSingleton;
  **/
 public class AssistantInitProcessor {
     private final TestCaseProduceAssistant testCaseProduceAssistant= TestCaseProduceAssistantSingleton.getInstance();
+    private final LowPowerAssistant lowPowerAssistant= LowPowerAssistantSingleton.getInstance();
     public void init(){
         testCaseProduceAssistant.init();
+        lowPowerAssistant.init();
     }
 }

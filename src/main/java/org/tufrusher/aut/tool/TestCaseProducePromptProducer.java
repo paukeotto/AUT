@@ -12,6 +12,54 @@ import java.util.List;
  * @since 2026/1/27 19:59
  **/
 public class TestCaseProducePromptProducer {
+
+    public static String processLowPowerRequest(String methodDescription, List<String>paramsDescription, String resultDescription, List<ExampleConfig> exampleConfigs){
+        StringBuilder result= new StringBuilder("方法描述为:" + methodDescription + '\n');
+        for (int i = 0; i < paramsDescription.size(); i++) {
+            result.append("第")
+                    .append(i+1)
+                    .append("个参数含义为:")
+                    .append(paramsDescription.get(i))
+                    .append('\n');
+        }
+        result.append("返回值含义为")
+                .append(resultDescription)
+                .append('\n');
+
+        if(exampleConfigs!=null&&!exampleConfigs.isEmpty()) {
+            result.append("有如下示例:\n");
+            for (int i = 0; i < exampleConfigs.size(); i++) {
+                result.append("第")
+                        .append(i+1)
+                        .append("示例:")
+                        .append("参数表")
+                        .append(exampleConfigs.get(i).getParamValue())
+                        .append("得到")
+                        .append(exampleConfigs.get(i).getResultValue())
+                        .append('\n');
+            }
+        }
+        result.append("理解方法的需求,尝试用json表示参数和返回值");
+        return result.toString();
+    }
+
+    public static String processLowPowerCase(Integer paramNum){
+        StringBuilder temp= new StringBuilder();
+        temp.append("____,".repeat(Math.max(0, paramNum)));
+        if(paramNum>0){
+            temp.deleteCharAt(temp.length()-1);
+        }
+        return """
+                {"params": [
+                """+temp+
+                """
+                ], "exception": null, "result": ____, "analyzeMode": null}
+                填空，不许修改原来的格式.
+                "params"后填合适的参数测试用例，"result"后填该用例经过方法的返回值
+                填入的值和之前提到的参数和返回值类型一致
+                你的回答应该只有这个json，不许包含别的提示词
+                """;
+    }
     public static String processValid(String methodDescription, List<String>paramsDescription, String resultDescription, List<ExampleConfig> exampleConfigs, Integer num, Integer tValue) {
         StringBuilder result= new StringBuilder("方法描述为:" + methodDescription + '\n');
         for (int i = 0; i < paramsDescription.size(); i++) {
