@@ -42,7 +42,7 @@
         <dependency>
             <groupId>net.bytebuddy</groupId>
             <artifactId>byte-buddy</artifactId>
-            <version>1.7.11</version>
+            <version>1.14.17</version>
         </dependency>
         <!-- Source: https://mvnrepository.com/artifact/org.dom4j/dom4j -->
         <dependency>

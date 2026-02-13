@@ -1,19 +1,19 @@
 aut:
   testFolder: "test"
-  enabledFile: "AutoUnitTestStorage.xml"
+  enabledFile: "aaa.xml"
 test:
   enableInvalidDomain: false
   enableInvalidException: false
   enableFailFeedback: false
-  lowPower: true
+  lowPower: false
 llm:
-#  baseUrl: "https://api.deepseek.com"
-#  modelName: "deepseek-reasoner"
-#  apiKey: "sk-ba82f80f32a6484cb2f359932d7136ed"
-  baseUrl: "http://localhost:11434/v1"
-  modelName: "deepseek-r1:7b"
-  apiKey: ""
+  baseUrl: "https://api.deepseek.com"
+  modelName: "deepseek-chat"
+  apiKey: "sk-ba82f80f32a6484cb2f359932d7136ed"
+#  baseUrl: "http://localhost:11434/v1"
+#  modelName: "deepseek-r1:7b"
+#  apiKey: ""
   temperature: 1.0
-  maxTokens: 10000
-  timeOut: 60
+  maxTokens: 8192
+  timeOut: 180
   maxMessages: 10

@@ -1,0 +1,51 @@
+<class name="org.tufrusher.aut.test.StringTest">
+        <field name ="shit" type="org.tufrusher.aut.test.Shit" mode="stub">
+<!--            {-->
+<!--                "@type": "org.tufrusher.aut.test.Shit"-->
+<!--            }-->
+            <method name="print2">
+                <reflect>
+                    <params>
+                        <param name="str" type="java.lang.String">
+                            "abc"
+                        </param>
+                    </params>
+                    <result type="java.lang.String">
+                        "abc"
+                    </result>
+                </reflect>
+                <reflect>
+                    <params>
+                        <param name="str" type="java.lang.String">
+                            "cba"
+                        </param>
+                    </params>
+                    <result type="java.lang.String">
+                        "abc"
+                    </result>
+                </reflect>
+            </method>
+        </field>
+
+    <method name="isRunYear">
+        <description>
+            判断一个整数是否为闰年，如果是，就输出true，如果不是就输出false
+        </description>
+        <params>
+            <param name="year" type="java.lang.Integer">
+                Integer类型，代表年数
+            </param>
+        </params>
+        <result type="boolean">
+            是否为闰年
+        </result>
+        <example>
+            <param>
+                2020
+            </param>
+            <result>
+                true
+            </result>
+        </example>
+    </method>
+</class>

@@ -44,7 +44,7 @@ public class XmlClassConfigReader {
                     //获取映射配置
                     for(Element reflectElement:reflectElements){
                         MethodReflectConfig methodReflectConfig=new MethodReflectConfig();
-                        methodReflectConfig.setResultValue(reflectElement.element("result").attributeValue("value"));
+                        methodReflectConfig.setResultValue(reflectElement.element("result").getText().trim());
                         methodReflectConfig.setResultType(reflectElement.element("result").attributeValue("type"));
                         List<Element>paramElements=reflectElement.element("params").elements("param");
                         //获取输入参配置
@@ -52,7 +52,7 @@ public class XmlClassConfigReader {
                             ReflectParamConfig reflectParamConfig=new ReflectParamConfig();
                             reflectParamConfig.setName(paramElement.attributeValue("name"));
                             reflectParamConfig.setType(paramElement.attributeValue("type"));
-                            reflectParamConfig.setValue(paramElement.attributeValue("value"));
+                            reflectParamConfig.setValue(paramElement.getText().trim());
                             methodReflectConfig.getReflectParamConfigs().add(reflectParamConfig);
                         }
                         methodProxyConfig.getMethodReflectConfigs().add(methodReflectConfig);
@@ -83,8 +83,8 @@ public class XmlClassConfigReader {
             //获取示例
             for(Element exampleElement:exampleElements){
                 ExampleConfig exampleConfig=new ExampleConfig();
-                exampleConfig.setParamValue(exampleElement.element("param").attributeValue("value"));
-                exampleConfig.setResultValue(exampleElement.element("result").attributeValue("value"));
+                exampleConfig.setParamValue(exampleElement.element("param").getText().trim());
+                exampleConfig.setResultValue(exampleElement.element("result").getText().trim());
                 methodConfig.getExampleConfigs().add(exampleConfig);
             }
             config.getMethodConfigs().add(methodConfig);
