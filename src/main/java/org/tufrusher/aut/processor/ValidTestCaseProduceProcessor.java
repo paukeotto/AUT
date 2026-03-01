@@ -55,11 +55,19 @@ public class ValidTestCaseProduceProcessor implements TestCaseProduceProcessor{
             List<Object> paramsObject = new ArrayList<>();
             for (int j = 0; j < params.size(); j++) {
                 Class<?> paramType = classList.get(j);
-                paramsObject.add(JSON.parseObject(params.get(j), paramType));
+                if(paramType.equals(String.class)){
+                    paramsObject.add(params.get(j));
+                }else{
+                    paramsObject.add(JSON.parseObject(params.get(j), paramType));
+                }
             }
             testCase.setParams(paramsObject);
             if (assistantFeedBack.getResult() != null) {
-                testCase.setResult(JSON.parseObject(assistantFeedBack.getResult(), resultType));
+                if(resultType.equals(String.class)){
+                    testCase.setResult(assistantFeedBack.getResult());
+                }else{
+                    testCase.setResult(JSON.parseObject(assistantFeedBack.getResult(), resultType));
+                }
             }
             if (assistantFeedBack.getException() != null) {
                 testCase.setException(JSON.parseObject(assistantFeedBack.getException()));
